@@ -5,7 +5,7 @@ same two things for the framework it targets:
 
 1. **Aggregate** — at build time, read the app's own routing declarations and write
    every deeplink-safe route to `diver/app_urls.json`.
-2. **Upload** — POST that file to the Diver API (`api.diver.mthy.dev`) so the routes
+2. **Upload** — POST that file to the Diver API (`api.usediver.com`) so the routes
    are registered for the app.
 
 Nothing here ships at runtime: the annotations are compile-time only and the JSON is
@@ -91,19 +91,14 @@ The Flutter builder deletes `diver/app_urls.json` after each build unless its
 as an org-scoped machine caller (create one in the Diver dashboard under
 **Organization → Members → API keys**) and is sent as `Authorization: Bearer <key>`.
 
-The uploaders are not yet in sync on that last point: the Flutter and Expo ones
-require the key and post to `/organizations/{org}/apps/{app}/import`, while the
-Android and iOS ones still post unauthenticated to `/import`. See each package's
-README for its exact prerequisites and options.
+All four require the key and post to
+`https://api.usediver.com/organizations/{org}/apps/{app}/import`. Set `DIVER_API_URL`
+to upload to another Diver API instead, such as `https://api-dev.usediver.com`. See
+each package's README for its exact prerequisites and options.
 
 ## Working in this repo
 
 Every package is a plain in-tree directory, so a single `git clone` gets all of them.
-
-One leftover from when `diver_flutter_builder` was a submodule: its two example apps
-still depend on `diver_flutter_annotation` by git URL rather than a relative path.
-Now that both packages live here, they can use `path: ../../diver_flutter_annotation`
-instead.
 
 Every package is self-contained — its own toolchain, its own README, its own
 `.gitignore` — and is developed and released independently. The root

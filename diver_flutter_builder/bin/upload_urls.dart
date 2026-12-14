@@ -8,7 +8,8 @@ const _configPath = 'diver/diver_config.properties';
 const _orgIdVar = "ORG_ID";
 const _appIdVar = "APP_ID";
 const _apiKeyVar = "DIVER_API_KEY";
-const _baseUrl = "https://api.diver.mthy.dev";
+const _apiUrlVar = "DIVER_API_URL";
+const _defaultBaseUrl = "https://api.usediver.com";
 
 Future<void> main(List<String> args) async {
   final filePath = args.isNotEmpty ? args.first : _defaultFilePath;
@@ -54,7 +55,13 @@ Future<void> main(List<String> args) async {
     exit(1);
   }
 
-  final url = '$_baseUrl/organizations/$orgId/apps/$appId/import';
+  // DIVER_API_URL points the upload at another Diver API, such as staging.
+  final baseUrl = _trimTrailingSlashes(
+    (env[_apiUrlVar] ?? '').trim().isEmpty
+        ? _defaultBaseUrl
+        : env[_apiUrlVar]!.trim(),
+  );
+  final url = '$baseUrl/organizations/$orgId/apps/$appId/import';
   final body = {...decoded, "org_id": orgId, "app_id": appId};
 
   final headers = <String, String>{
@@ -75,6 +82,14 @@ Future<void> main(List<String> args) async {
     stderr.writeln('Upload failed (${response.statusCode}): ${response.body}');
     exit(1);
   }
+}
+
+String _trimTrailingSlashes(String value) {
+  var result = value;
+  while (result.endsWith('/')) {
+    result = result.substring(0, result.length - 1);
+  }
+  return result;
 }
 
 Map<String, String> _loadDotEnv() {
