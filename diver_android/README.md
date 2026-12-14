@@ -107,7 +107,7 @@ A runnable end-to-end sample lives in [sample/](sample); run `./gradlew :sample:
 
 ## Uploading routes
 
-The library ships an upload entrypoint (`com.diver.android.upload.UrlUploaderKt`) that injects `org_id`/`app_id` and POSTs the file to `https://api.diver.mthy.dev/import`. Wire it into your app as a Gradle task:
+The library ships an upload entrypoint (`com.diver.android.upload.UrlUploaderKt`) that POSTs the file to `https://api.usediver.com/organizations/{ORG_ID}/apps/{APP_ID}/import`, authenticated with `DIVER_API_KEY`. Wire it into your app as a Gradle task:
 
 ```kotlin
 val diverUploader by configurations.creating
@@ -128,12 +128,16 @@ tasks.register<JavaExec>("diverUpload") {
 Prerequisites:
 
 - `diver/app_urls.json` must exist — build with the KSP processor (and the `diver.outputDir` arg) first.
-- `ORG_ID` and `APP_ID` must be set, either as environment variables or in a `diver/diver_config.properties` file in the working directory (`KEY=value`, one per line):
+- `ORG_ID`, `APP_ID` and `DIVER_API_KEY` must be set, either as environment variables or in a `diver/diver_config.properties` file in the working directory (`KEY=value`, one per line):
 
   ```properties
   ORG_ID=your-org-id
   APP_ID=your-app-id
+  DIVER_API_KEY=dk_your-api-key
   ```
+
+  `DIVER_API_KEY` authenticates the upload as an org-scoped machine caller — create one in the Diver dashboard under **Organization → Members → API keys**. The key is sent as `Authorization: Bearer <key>` on the import request; without it the API rejects the upload with 401.
+- `DIVER_API_URL` is optional and points the upload at another Diver API, such as `https://api-dev.usediver.com`. It defaults to `https://api.usediver.com`.
 
 ## Development
 
