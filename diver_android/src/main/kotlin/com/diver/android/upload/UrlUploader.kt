@@ -16,11 +16,14 @@ private const val DEFAULT_FILE_PATH = "diver/app_urls.json"
 private const val CONFIG_PATH = "diver/diver_config.properties"
 private const val ORG_ID_VAR = "ORG_ID"
 private const val APP_ID_VAR = "APP_ID"
-private const val IMPORT_URL = "https://api.diver.mthy.dev/import"
+private const val API_KEY_VAR = "DIVER_API_KEY"
+private const val API_URL_VAR = "DIVER_API_URL"
+private const val DEFAULT_BASE_URL = "https://api.usediver.com"
 
 /**
  * Reads a generated `diver/app_urls.json`, injects `org_id`/`app_id`, and POSTs
- * it to the Diver API. Mirrors the Flutter `upload_urls` executable and the
+ * it to the Diver API's `/organizations/{org}/apps/{app}/import`, authenticated
+ * with an org-scoped API key. Mirrors the Flutter `upload_urls` executable and the
  * `diver-expo-builder upload` command.
  */
 fun main(args: Array<String>) {
@@ -46,6 +49,21 @@ fun main(args: Array<String>) {
         exitProcess(1)
     }
 
+    val apiKey = config[API_KEY_VAR]
+    if (apiKey.isNullOrEmpty()) {
+        System.err.println("Error: $API_KEY_VAR is not set.")
+        System.err.println()
+        System.err.println("The import endpoint requires authentication. Create a key in")
+        System.err.println("the Diver dashboard under Organization -> Members -> API keys,")
+        System.err.println("then expose it to CI as $API_KEY_VAR.")
+        exitProcess(1)
+    }
+
+    // DIVER_API_URL points the upload at another Diver API, such as staging.
+    val baseUrl = (config[API_URL_VAR]?.trim().takeUnless { it.isNullOrEmpty() } ?: DEFAULT_BASE_URL)
+        .trimEnd('/')
+    val importUrl = "$baseUrl/organizations/$orgId/apps/$appId/import"
+
     val root = Json.parseToJsonElement(file.readText()).jsonObject
     val body = buildJsonObject {
         root.forEach { (key, value) -> put(key, value) }
@@ -54,9 +72,10 @@ fun main(args: Array<String>) {
     }
     val payload = Json.encodeToString(JsonObject.serializer(), body)
 
-    println("Uploading $filePath -> $IMPORT_URL")
-    val request = HttpRequest.newBuilder(URI.create(IMPORT_URL))
+    println("Uploading $filePath -> $importUrl")
+    val request = HttpRequest.newBuilder(URI.create(importUrl))
         .header("Content-Type", "application/json")
+        .header("Authorization", "Bearer $apiKey")
         .POST(HttpRequest.BodyPublishers.ofString(payload))
         .build()
     val response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString())
