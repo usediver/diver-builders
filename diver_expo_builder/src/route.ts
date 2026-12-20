@@ -2,7 +2,7 @@
  * Metadata attached to an Expo Router route to enrich the generated
  * `diver/app_urls.json` with a human-readable name and description.
  *
- * Import this from the `diver-expo-builder/route` subpath. It is the React
+ * Import this from the `@usediver/expo-builder/route` subpath. It is the React
  * Native / Expo counterpart of the Dart `DiverRoute` annotation from
  * `diver_flutter_annotation`: because Expo Router files export a default
  * component rather than a route class, metadata is attached by exporting a
@@ -22,7 +22,7 @@ export interface DiverRoute {
  *
  * @example
  * ```tsx
- * import { defineDiverRoute } from 'diver-expo-builder/route';
+ * import { defineDiverRoute } from '@usediver/expo-builder/route';
  *
  * export const diverRoute = defineDiverRoute({
  *   name: 'Settings',

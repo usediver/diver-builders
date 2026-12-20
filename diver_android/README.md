@@ -53,8 +53,8 @@ plugins {
 }
 
 dependencies {
-    compileOnly("com.diver:diver-android:0.1.0") // the @DiverRoute annotation
-    ksp("com.diver:diver-android:0.1.0")         // the route-aggregating processor
+    compileOnly("com.usediver:diver-android:0.2.0") // the @DiverRoute annotation
+    ksp("com.usediver:diver-android:0.2.0")         // the route-aggregating processor
 }
 
 ksp {
@@ -111,7 +111,7 @@ The library ships an upload entrypoint (`com.diver.android.upload.UrlUploaderKt`
 
 ```kotlin
 val diverUploader by configurations.creating
-dependencies { diverUploader("com.diver:diver-android:0.1.0") }
+dependencies { diverUploader("com.usediver:diver-android:0.2.0") }
 
 tasks.register<JavaExec>("diverUpload") {
     group = "diver"
