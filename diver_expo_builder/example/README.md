@@ -1,6 +1,6 @@
 # diver-expo-builder example
 
-A minimal Expo Router app demonstrating [`diver-expo-builder`](..). The routes in [src/app](src/app) cover every convention the builder handles:
+A minimal Expo Router app demonstrating [`@usediver/expo-builder`](..). The routes in [src/app](src/app) cover every convention the builder handles:
 
 | Route file | Demonstrates | Result |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ A minimal Expo Router app demonstrating [`diver-expo-builder`](..). The routes i
 | `docs/[...slug].tsx` | Catch-all segment | `diverexample://docs/:slug` |
 | `(info)/about.tsx` | Group segment stripped from the URL | `diverexample://about` |
 
-Route metadata uses the `defineDiverRoute` helper imported from the `diver-expo-builder/route` subpath, except `products/index.tsx` which uses a plain object to show both forms are supported.
+Route metadata uses the `defineDiverRoute` helper imported from the `@usediver/expo-builder/route` subpath, except `products/index.tsx` which uses a plain object to show both forms are supported.
 
 ## Setup
 

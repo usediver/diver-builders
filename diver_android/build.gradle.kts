@@ -1,9 +1,12 @@
+import com.vanniktech.maven.publish.SonatypeHost
+
 plugins {
     kotlin("jvm") version "2.1.0"
+    id("com.vanniktech.maven.publish") version "0.30.0"
 }
 
-group = "com.diver"
-version = "0.1.0"
+group = "com.usediver"
+version = "0.2.0"
 
 repositories {
     mavenCentral()
@@ -26,4 +29,45 @@ tasks.register<JavaExec>("uploadUrls") {
     description = "POST a generated diver/app_urls.json to the Diver API."
     mainClass.set("com.diver.android.upload.UrlUploaderKt")
     classpath = sourceSets["main"].runtimeClasspath
+}
+
+mavenPublishing {
+    publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL, automaticRelease = true)
+    // Central needs signed artifacts; the release workflow passes the key.
+    // Without one (a local publishToMavenLocal) the artifacts go unsigned.
+    if (providers.gradleProperty("signingInMemoryKey").isPresent) signAllPublications()
+
+    coordinates(group.toString(), "diver-android", version.toString())
+
+    pom {
+        name.set("diver-android")
+        description.set(
+            "KSP processor that aggregates Jetpack Navigation type-safe routes " +
+                "into diver/app_urls.json and uploads them to the Diver API."
+        )
+        inceptionYear.set("2026")
+        url.set("https://github.com/usediver/diver-builders")
+
+        licenses {
+            license {
+                name.set("MIT License")
+                url.set("https://opensource.org/licenses/MIT")
+                distribution.set("repo")
+            }
+        }
+
+        developers {
+            developer {
+                id.set("mikkelet")
+                name.set("Mikkel Thygesen")
+                url.set("https://github.com/Mikkelet")
+            }
+        }
+
+        scm {
+            url.set("https://github.com/usediver/diver-builders")
+            connection.set("scm:git:git://github.com/usediver/diver-builders.git")
+            developerConnection.set("scm:git:ssh://git@github.com/usediver/diver-builders.git")
+        }
+    }
 }

@@ -1,4 +1,4 @@
-import { defineDiverRoute } from 'diver-expo-builder/route';
+import { defineDiverRoute } from '@usediver/expo-builder/route';
 import { Text, View } from 'react-native';
 
 export const diverRoute = defineDiverRoute({

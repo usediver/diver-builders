@@ -81,7 +81,7 @@ function readDiverRoute(sourceFile: ts.SourceFile): DiverRouteMeta | null {
 
 /// Resolves the object literal carrying the route metadata, accepting either a
 /// bare object (`export const diverRoute = { ... }`) or the
-/// `defineDiverRoute({ ... })` helper from diver-expo-builder/route.
+/// `defineDiverRoute({ ... })` helper from @usediver/expo-builder/route.
 function objectLiteralFrom(
   initializer: ts.Expression | undefined,
 ): ts.ObjectLiteralExpression | null {

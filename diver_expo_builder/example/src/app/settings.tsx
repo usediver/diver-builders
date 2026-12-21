@@ -1,4 +1,4 @@
-import { defineDiverRoute } from 'diver-expo-builder/route';
+import { defineDiverRoute } from '@usediver/expo-builder/route';
 import { useLocalSearchParams } from 'expo-router';
 import { Text, View } from 'react-native';
 

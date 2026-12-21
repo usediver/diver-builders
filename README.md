@@ -17,10 +17,12 @@ a build artifact.
 | --- | --- | --- | --- |
 | [`diver_flutter_builder`](diver_flutter_builder) | Flutter / Dart | go_router `@TypedGoRoute` and auto_route `@AutoRouterConfig` / `@RoutePage` | `build_runner` builder |
 | [`diver_android`](diver_android) | Android / Kotlin | Jetpack Navigation type-safe routes marked `@DiverRoute` | KSP processor |
-| [`diver_ios`](diver_ios) | iOS / Swift | SwiftUI navigation values conforming to `DiverRoute` | SwiftPM command plugin over a SwiftSyntax scanner |
+| [`diver-builder-ios`](https://github.com/usediver/diver-builder-ios) | iOS / Swift | SwiftUI navigation values conforming to `DiverRoute` | SwiftPM command plugin over a SwiftSyntax scanner |
 | [`diver_expo_builder`](diver_expo_builder) | Expo / React Native | Expo Router's file-based `app/` tree | CLI |
 
-Android and iOS keep the marker and the builder in one artifact. Flutter splits them:
+Android and iOS keep the marker and the builder in one artifact. The iOS builder
+lives in its own repository, [usediver/diver-builder-ios](https://github.com/usediver/diver-builder-ios),
+because Swift Package Manager only resolves a package from a repository's root. Flutter splits them:
 the optional `@DiverRoute` metadata annotation is its own package,
 [`diver_flutter_annotation`](diver_flutter_annotation), so an app can depend on it at
 runtime without pulling in the build-time builder.
@@ -81,7 +83,7 @@ DIVER_API_KEY=dk_your-api-key
 | --- | --- | --- |
 | `diver_flutter_builder` | `dart run build_runner build` | `dart run diver_flutter_builder:upload_urls` |
 | `diver_android` | `./gradlew :app:assembleDebug` | `./gradlew :app:diverUpload` |
-| `diver_ios` | `swift package --allow-writing-to-package-directory diver-build` | `swift run diver-upload` |
+| [`diver-builder-ios`](https://github.com/usediver/diver-builder-ios) | `swift package --allow-writing-to-package-directory diver-build` | `swift run diver-upload` |
 | `diver_expo_builder` | `npx diver-expo-builder build` | `npx diver-expo-builder upload` |
 
 The Flutter builder deletes `diver/app_urls.json` after each build unless its
@@ -103,3 +105,8 @@ Every package is a plain in-tree directory, so a single `git clone` gets all of 
 Every package is self-contained — its own toolchain, its own README, its own
 `.gitignore` — and is developed and released independently. The root
 [`.gitignore`](.gitignore) only covers OS, editor, and local-config noise.
+
+Publishing to the public registries (pub.dev, npm, Maven Central) is driven by
+git tags via [`.github/workflows/release.yml`](.github/workflows/release.yml).
+See [RELEASING.md](RELEASING.md) for the tag conventions and the one-time
+setup needed on each registry.

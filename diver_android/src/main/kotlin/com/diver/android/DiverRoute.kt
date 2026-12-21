@@ -21,7 +21,7 @@ package com.diver.android
  *
  * This is the Android / Kotlin counterpart of the Dart `@DiverRoute`
  * annotation (`diver_flutter_annotation`) and the `defineDiverRoute` helper
- * (`diver-expo-builder/route`). Retention is [AnnotationRetention.SOURCE]: the
+ * (`@usediver/expo-builder/route`). Retention is [AnnotationRetention.SOURCE]: the
  * annotation is only read at build time by KSP and is never present in the
  * compiled app.
  */

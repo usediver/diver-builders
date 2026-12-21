@@ -5,8 +5,15 @@ description: >-
   JSON file. Routes that need a runtime object a URL cannot carry are
   excluded and instead recorded in diver/app_urls_errors.json as not
   deeplink-safe.
-version: 0.1.9
-publish_to: "none"
+version: 0.2.0
+homepage: https://github.com/usediver/diver-builders
+repository: https://github.com/usediver/diver-builders
+issue_tracker: https://github.com/usediver/diver-builders/issues
+topics:
+  - deeplink
+  - go-router
+  - auto-route
+  - build-runner
 
 environment:
   sdk: ^3.5.0
@@ -16,7 +23,7 @@ dependencies:
   build: ">=2.4.0 <5.0.0"
   glob: ^2.1.0
   source_gen: ">=3.0.0 <5.0.0"
-  http: any
+  http: ^1.2.0
 
 dev_dependencies:
   flutter:

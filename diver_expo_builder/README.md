@@ -24,7 +24,7 @@ A runnable Expo app exercising all of these conventions lives in [example/](exam
 Add the package as a dev dependency in the consuming Expo app:
 
 ```sh
-npm install --save-dev ../diver_expo_builder
+npm install --save-dev @usediver/expo-builder
 ```
 
 A dev dependency is enough even though route files import the `defineDiverRoute` helper from it (see [Route metadata](#route-metadata)): Metro bundles that helper into your app at build time, so it doesn't need to be a runtime dependency.
@@ -46,10 +46,10 @@ Unlike the Flutter builder there is no `keep_generated` option — the file is o
 
 ## Route metadata
 
-Where the Flutter builder reads an optional `@DiverRoute(...)` annotation, a route file contributes a human-readable `name` and `description` by exporting a `diverRoute` constant. Use the `defineDiverRoute` helper from this package's `diver-expo-builder/route` subpath for type-checked metadata — the React Native analog of the Flutter annotation:
+Where the Flutter builder reads an optional `@DiverRoute(...)` annotation, a route file contributes a human-readable `name` and `description` by exporting a `diverRoute` constant. Use the `defineDiverRoute` helper from this package's `@usediver/expo-builder/route` subpath for type-checked metadata — the React Native analog of the Flutter annotation:
 
 ```tsx
-import { defineDiverRoute } from 'diver-expo-builder/route';
+import { defineDiverRoute } from '@usediver/expo-builder/route';
 
 export const diverRoute = defineDiverRoute({
   name: 'Settings',
