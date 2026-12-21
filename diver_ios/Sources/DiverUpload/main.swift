@@ -50,6 +50,25 @@ guard let orgId = config["ORG_ID"], !orgId.isEmpty,
     """)
 }
 
+guard let apiKey = config["DIVER_API_KEY"], !apiKey.isEmpty else {
+    die("""
+    Error: DIVER_API_KEY is not set.
+
+    The import endpoint requires authentication. Create a key in the Diver
+    dashboard under Organization -> Members -> API keys, then expose it to CI
+    as DIVER_API_KEY.
+    """)
+}
+
+// DIVER_API_URL points the upload at another Diver API, such as staging.
+var baseUrl = config["DIVER_API_URL"]?.trimmingCharacters(in: .whitespaces) ?? ""
+if baseUrl.isEmpty { baseUrl = "https://api.usediver.com" }
+while baseUrl.hasSuffix("/") { baseUrl.removeLast() }
+
+guard let url = URL(string: "\(baseUrl)/organizations/\(orgId)/apps/\(appId)/import") else {
+    die("Error: \(baseUrl) is not a valid DIVER_API_URL.")
+}
+
 guard let fileData = FileManager.default.contents(atPath: filePath),
       var root = (try? JSONSerialization.jsonObject(with: fileData)) as? [String: Any] else {
     die("Error: \(filePath) is not valid JSON.")
@@ -61,10 +80,10 @@ guard let body = try? JSONSerialization.data(withJSONObject: root) else {
     die("Error: failed to encode request body.")
 }
 
-let url = URL(string: "https://api.diver.mthy.dev/import")!
 var request = URLRequest(url: url)
 request.httpMethod = "POST"
 request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
 request.httpBody = body
 
 print("Uploading \(filePath) -> \(url.absoluteString)")

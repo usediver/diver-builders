@@ -5,7 +5,8 @@ const CONFIG_PATH = 'diver/diver_config.properties';
 const ORG_ID_VAR = 'ORG_ID';
 const APP_ID_VAR = 'APP_ID';
 const API_KEY_VAR = 'DIVER_API_KEY';
-const BASE_URL = 'https://api.diver.mthy.dev';
+const API_URL_VAR = 'DIVER_API_URL';
+const DEFAULT_BASE_URL = 'https://api.usediver.com';
 
 export async function runUpload(filePath: string = DEFAULT_FILE_PATH): Promise<void> {
   const env: Record<string, string | undefined> = {
@@ -52,7 +53,9 @@ export async function runUpload(filePath: string = DEFAULT_FILE_PATH): Promise<v
 
   const decoded = JSON.parse(fs.readFileSync(filePath, 'utf8')) as Record<string, unknown>;
   const body = { ...decoded, org_id: orgId, app_id: appId };
-  const importUrl = `${BASE_URL}/organizations/${orgId}/apps/${appId}/import`;
+  // DIVER_API_URL points the upload at another Diver API, such as staging.
+  const baseUrl = (env[API_URL_VAR]?.trim() || DEFAULT_BASE_URL).replace(/\/+$/, '');
+  const importUrl = `${baseUrl}/organizations/${orgId}/apps/${appId}/import`;
 
   console.log(`Uploading ${filePath} -> ${importUrl}`);
   const response = await fetch(importUrl, {

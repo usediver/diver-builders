@@ -203,3 +203,4 @@ Prerequisites:
   ```
 
   `DIVER_API_KEY` authenticates the upload as an org-scoped machine caller — create one in the Diver dashboard under **Organization → Members → API keys**. The key is sent as `Authorization: Bearer <key>` on the import request; without it the API rejects the upload with 401.
+- `DIVER_API_URL` is optional and points the upload at another Diver API, such as `https://api-dev.usediver.com`. It defaults to `https://api.usediver.com`.
