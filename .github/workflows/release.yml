@@ -9,6 +9,11 @@ name: Release
 #   expo-v<semver>                →  publishes @usediver/expo-builder to npm
 #   android-v<semver>             →  publishes com.usediver:diver-android to Maven Central
 
+# Runs on the self-hosted Mac runner. Set the CI_RUNNER repository variable to
+# a JSON label list, such as ["ubuntu-latest"], to go back to GitHub's runners.
+# Only tag pushes start this workflow, so pull requests from forks never reach
+# the self-hosted machine.
+
 on:
   push:
     tags:
@@ -20,7 +25,7 @@ on:
 jobs:
   flutter-annotation:
     if: startsWith(github.ref, 'refs/tags/flutter-annotation-v')
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CI_RUNNER || '["self-hosted", "macOS"]') }}
     # pub.dev OIDC trusted-publisher: no secrets on GitHub side; the mapping
     # is configured in the pub.dev package admin. `id-token: write` gives the
     # workflow permission to request the OIDC token dart pub reads.
@@ -38,7 +43,7 @@ jobs:
 
   flutter-builder:
     if: startsWith(github.ref, 'refs/tags/flutter-builder-v')
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CI_RUNNER || '["self-hosted", "macOS"]') }}
     permissions:
       contents: read
       id-token: write
@@ -58,7 +63,7 @@ jobs:
 
   expo-builder:
     if: startsWith(github.ref, 'refs/tags/expo-v')
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CI_RUNNER || '["self-hosted", "macOS"]') }}
     # npm provenance attestations require id-token: write.
     permissions:
       contents: read
@@ -80,7 +85,7 @@ jobs:
 
   android:
     if: startsWith(github.ref, 'refs/tags/android-v')
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CI_RUNNER || '["self-hosted", "macOS"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
